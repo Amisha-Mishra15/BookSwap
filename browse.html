@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Books | BookSwap</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Book<span>Swap</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="browse.html" class="active">Browse Books</a>
+            <a href="addbook.html">Add Book</a>
+            <a href="exchange.html">My Exchanges</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="browse.html" class="nav-search">⌕</a>
+            <a href="exchange.html" class="profile-icon">👤</a>
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <p class="eyebrow">DISCOVER & EXCHANGE</p>
+
+        <h1>Find Your Next <span>Book.</span></h1>
+
+        <p>
+            Browse books listed by students and find something worth reading.
+        </p>
+
+    </section>
+
+
+    <!-- BROWSE SECTION -->
+
+    <section class="browse-section">
+
+        <div class="browse-layout">
+
+
+            <!-- FILTER -->
+
+            <aside class="filter-sidebar">
+
+                <div class="filter-top">
+
+                    <h3>Filters</h3>
+
+                    <button onclick="clearFilters()" class="clear-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <label>Search Book</label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Book or author..."
+                        onkeyup="filterBooks()"
+                    >
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <label>Category</label>
+
+                    <select id="categoryFilter" onchange="filterBooks()">
+
+                        <option value="all">All Categories</option>
+                        <option value="programming">Programming</option>
+                        <option value="academic">Academic</option>
+                        <option value="selfhelp">Self Help</option>
+                        <option value="fiction">Fiction</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <label>Condition</label>
+
+                    <label class="check">
+                        <input
+                            type="checkbox"
+                            value="Like New"
+                            onchange="filterBooks()"
+                        >
+                        Like New
+                    </label>
+
+                    <label class="check">
+                        <input
+                            type="checkbox"
+                            value="Good"
+                            onchange="filterBooks()"
+                        >
+                        Good
+                    </label>
+
+                    <label class="check">
+                        <input
+                            type="checkbox"
+                            value="Used"
+                            onchange="filterBooks()"
+                        >
+                        Used
+                    </label>
+
+                </div>
+
+            </aside>
+
+
+            <!-- BOOK CONTENT -->
+
+            <div class="browse-content">
+
+                <div class="books-heading">
+
+                    <div>
+                        <h2>Available Books</h2>
+                        <p id="bookCount">Showing 6 books available</p>
+                    </div>
+
+                    <a href="addbook.html" class="small-add-btn">
+                        + Add Book
+                    </a>
+
+                </div>
+
+
+                <div class="book-grid">
+
+
+                    <!-- BOOK 1 -->
+
+                    <article
+                        class="browse-book-card"
+                        data-title="Atomic Habits James Clear"
+                        data-category="selfhelp"
+                        data-condition="Like New"
+                    >
+
+                        <button
+                            class="favorite-btn"
+                            onclick="toggleFavorite(this)"
+                        >
+                            ♡
+                        </button>
+
+                        <div class="book-image-wrap">
+
+                           <img src="https://covers.openlibrary.org/b/olid/OL27918581M-L.jpg" alt="Atomic Habits">
+
+                        </div>
+
+                        <p class="book-category">SELF HELP</p>
+
+                        <h3>Atomic Habits</h3>
+
+                        <p class="book-author">James Clear</p>
+
+                        <span class="condition-tag">Like New</span>
+
+                        <p class="listed-by">Listed by Rahul • CSE</p>
+
+                    </article>
+
+
+                    <!-- BOOK 2 -->
+
+                    <article
+                        class="browse-book-card"
+                        data-title="Do Epic Shit Ankur Warikoo"
+                        data-category="selfhelp"
+                        data-condition="Good"
+                    >
+
+                        <button
+                            class="favorite-btn"
+                            onclick="toggleFavorite(this)"
+                        >
+                            ♡
+                        </button>
+
+                        <div class="book-image-wrap">
+
+                            <img src="https://covers.openlibrary.org/b/olid/OL36659662M-L.jpg" alt="Do Epic Shit">
+
+                        </div>
+
+                        <p class="book-category">SELF HELP</p>
+
+                        <h3>Do Epic Shit</h3>
+
+                        <p class="book-author">Ankur Warikoo</p>
+
+                        <span class="condition-tag">Good</span>
+
+                        <p class="listed-by">Listed by Sneha • CSE</p>
+
+                    </article>
+
+
+                    <!-- BOOK 3 -->
+
+                    <article
+                        class="browse-book-card"
+                        data-title="Data Structures Programming"
+                        data-category="programming"
+                        data-condition="Like New"
+                    >
+
+                        <button
+                            class="favorite-btn"
+                            onclick="toggleFavorite(this)"
+                        >
+                            ♡
+                        </button>
+
+                        <div class="book-image-wrap">
+
+                            <img src="https://covers.openlibrary.org/b/isbn/9781259029967-L.jpg" alt="Data Structures">
+                        </div>
+
+                        <p class="book-category">PROGRAMMING</p>
+
+                        <h3>Data Structures</h3>
+
+                        <p class="book-author">Seymour Lipschutz</p>
+
+                        <span class="condition-tag">Like New</span>
+
+                        <p class="listed-by">Listed by Priya • IT</p>
+
+                    </article>
+
+
+                    <!-- BOOK 4 -->
+
+                    <article
+                        class="browse-book-card"
+                        data-title="Clean Code Robert Martin"
+                        data-category="programming"
+                        data-condition="Good"
+                    >
+
+                        <button
+                            class="favorite-btn"
+                            onclick="toggleFavorite(this)"
+                        >
+                            ♡
+                        </button>
+
+                        <div class="book-image-wrap">
+
+                           <img src="https://covers.openlibrary.org/b/olid/OL16900934M-L.jpg" alt="Clean Code">
+                        </div>
+
+                        <p class="book-category">PROGRAMMING</p>
+
+                        <h3>Clean Code</h3>
+
+                        <p class="book-author">Robert C. Martin</p>
+
+                        <span class="condition-tag">Good</span>
+
+                        <p class="listed-by">Listed by Aman • CSE</p>
+
+                    </article>
+
+
+                    <!-- BOOK 5 -->
+
+                    <article
+                        class="browse-book-card"
+                        data-title="The Alchemist Paulo Coelho"
+                        data-category="fiction"
+                        data-condition="Used"
+                    >
+
+                        <button
+                            class="favorite-btn"
+                            onclick="toggleFavorite(this)"
+                        >
+                            ♡
+                        </button>
+
+                        <div class="book-image-wrap">
+
+                           <img src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="The Alchemist">
+                        </div>
+
+                        <p class="book-category">FICTION</p>
+
+                        <h3>The Alchemist</h3>
+
+                        <p class="book-author">Paulo Coelho</p>
+
+                        <span class="condition-tag">Used</span>
+
+                        <p class="listed-by">Listed by Neha • ECE</p>
+
+                    </article>
+
+
+                    <!-- BOOK 6 -->
+
+                    <article
+                        class="browse-book-card"
+                        data-title="Computer Networks Andrew Tanenbaum"
+                        data-category="academic"
+                        data-condition="Good"
+                    >
+
+                        <button
+                            class="favorite-btn"
+                            onclick="toggleFavorite(this)"
+                        >
+                            ♡
+                        </button>
+
+                        <div class="book-image-wrap">
+
+                            <img src="https://covers.openlibrary.org/b/isbn/9780132553179-L.jpg" alt="Computer Networks">
+                        </div>
+
+                        <p class="book-category">ACADEMIC</p>
+
+                        <h3>Computer Networks</h3>
+
+                        <p class="book-author">Andrew Tanenbaum</p>
+
+                        <span class="condition-tag">Good</span>
+
+                        <p class="listed-by">Listed by Riya • CSE</p>
+
+                    </article>
+
+                </div>
+
+
+                <div id="noResults" class="no-results">
+                    <h3>No books found 📚</h3>
+                    <p>Try changing your search or filters.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        <div>
+            <strong>📚 Book<span>Swap</span></strong>
+            <p>Give every book a new reader.</p>
+        </div>
+
+        <p>© 2026 BookSwap | Student Mini Project</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

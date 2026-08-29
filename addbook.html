@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Book | BookSwap</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Book<span>Swap</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Books</a>
+            <a href="addbook.html" class="active">Add Book</a>
+            <a href="exchange.html">My Exchanges</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="browse.html" class="nav-search">⌕</a>
+            <a href="exchange.html" class="profile-icon">👤</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <p class="eyebrow">SHARE WHAT YOU'VE READ</p>
+
+        <h1>List Your <span>Book.</span></h1>
+
+        <p>
+            Give your old books a new reader and find something new in return.
+        </p>
+
+    </section>
+
+
+    <!-- ADD BOOK SECTION -->
+
+    <section class="addbook-section">
+
+        <div class="addbook-layout">
+
+
+            <!-- LEFT INFO -->
+
+            <div class="addbook-info">
+
+                <div class="info-circle">+</div>
+
+                <p class="eyebrow">BOOK DETAILS</p>
+
+                <h2>
+                    Your old book could be
+                    <span>someone's next favourite.</span>
+                </h2>
+
+                <p>
+                    Add some basic information about your book.
+                    Other students can then discover it and send
+                    you an exchange request.
+                </p>
+
+
+                <div class="info-steps">
+
+                    <div class="info-step">
+
+                        <span>01</span>
+
+                        <div>
+                            <h4>Add Book Details</h4>
+                            <p>Enter the title and author.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-step">
+
+                        <span>02</span>
+
+                        <div>
+                            <h4>Choose Condition</h4>
+                            <p>Tell students about the book's condition.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-step">
+
+                        <span>03</span>
+
+                        <div>
+                            <h4>Upload & List</h4>
+                            <p>Add a photo and make it available.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="addbook-form-card">
+
+                <h2>Add a New Book</h2>
+
+                <p class="form-subtitle">
+                    Fill in the details below.
+                </p>
+
+
+                <form id="addBookForm">
+
+
+                    <div class="form-group">
+
+                        <label>Book Title</label>
+
+                        <input
+                            type="text"
+                            id="bookTitle"
+                            placeholder="Example: Atomic Habits"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Author Name</label>
+
+                        <input
+                            type="text"
+                            id="authorName"
+                            placeholder="Example: James Clear"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>Category</label>
+
+                            <select id="bookCategory" required>
+
+                                <option value="">Select Category</option>
+                                <option>Programming</option>
+                                <option>Academic</option>
+                                <option>Self Help</option>
+                                <option>Fiction</option>
+                                <option>Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Condition</label>
+
+                            <select id="bookCondition" required>
+
+                                <option value="">Select Condition</option>
+                                <option>Like New</option>
+                                <option>Good</option>
+                                <option>Used</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Short Description</label>
+
+                        <textarea
+                            id="bookDescription"
+                            placeholder="Write a short description about the book..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Book Photo</label>
+
+                        <label class="upload-box">
+
+                            <input
+                                type="file"
+                                id="bookImage"
+                                accept="image/*"
+                                onchange="previewImage(event)"
+                            >
+
+                            <div id="uploadContent">
+
+                                <div class="upload-icon">📷</div>
+
+                                <h4>Upload Book Image</h4>
+
+                                <p>Click here to select an image</p>
+
+                            </div>
+
+                            <img
+                                id="imagePreview"
+                                src=""
+                                alt="Book Preview"
+                            >
+
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-book-btn">
+
+                        + List My Book
+
+                    </button>
+
+
+                    <div id="successMessage" class="success-message">
+
+                        🎉 Your book has been listed successfully!
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        <div>
+            <strong>📚 Book<span>Swap</span></strong>
+            <p>Give every book a new reader.</p>
+        </div>
+
+        <p>© 2026 BookSwap | Student Mini Project</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

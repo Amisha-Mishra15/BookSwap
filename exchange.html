@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Exchanges | BookSwap</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Book<span>Swap</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Books</a>
+            <a href="addbook.html">Add Book</a>
+            <a href="exchange.html" class="active">My Exchanges</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="browse.html" class="nav-search">⌕</a>
+            <a href="exchange.html" class="profile-icon">👤</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <p class="eyebrow">TRACK YOUR SWAPS</p>
+
+        <h1>My <span>Exchanges.</span></h1>
+
+        <p>
+            Manage your book exchange requests in one place.
+        </p>
+
+    </section>
+
+
+    <!-- MAIN EXCHANGE AREA -->
+
+    <section class="exchange-section">
+
+
+        <!-- STATS -->
+
+        <div class="exchange-stats">
+
+            <div class="exchange-stat-card">
+
+                <div class="exchange-stat-icon">📨</div>
+
+                <div>
+                    <h3>2</h3>
+                    <p>Pending Requests</p>
+                </div>
+
+            </div>
+
+
+            <div class="exchange-stat-card">
+
+                <div class="exchange-stat-icon">🤝</div>
+
+                <div>
+                    <h3>4</h3>
+                    <p>Successful Swaps</p>
+                </div>
+
+            </div>
+
+
+            <div class="exchange-stat-card">
+
+                <div class="exchange-stat-icon">📚</div>
+
+                <div>
+                    <h3>6</h3>
+                    <p>Books Shared</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="exchange-layout">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="exchange-main">
+
+
+                <div class="exchange-heading">
+
+                    <div>
+                        <p class="eyebrow">ACTIVE REQUESTS</p>
+                        <h2>Exchange Requests</h2>
+                    </div>
+
+                    <button class="view-all-btn">
+                        View All
+                    </button>
+
+                </div>
+
+
+                <!-- CARD 1 -->
+
+                <article class="exchange-card">
+
+                    <div class="exchange-book-box">
+
+                        <div class="exchange-book navy-cover">
+
+                            <small>SELF HELP</small>
+                            <strong>ATOMIC<br>HABITS</strong>
+
+                        </div>
+
+                        <span class="swap-symbol">⇄</span>
+
+                        <div class="exchange-book blue-cover">
+
+                            <small>CODING</small>
+                            <strong>PYTHON</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="exchange-info">
+
+                        <div>
+
+                            <span class="status pending">Pending</span>
+
+                            <h3>Atomic Habits ↔ Python Basics</h3>
+
+                            <p>
+                                Sneha wants to exchange her Python book
+                                with your Atomic Habits.
+                            </p>
+
+                            <p class="meeting-text">
+                                📍 College Library
+                            </p>
+
+                        </div>
+
+
+                        <div class="request-actions">
+
+                            <button class="accept-btn">
+                                Accept
+                            </button>
+
+                            <button class="decline-btn">
+                                Decline
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+
+                <article class="exchange-card">
+
+                    <div class="exchange-book-box">
+
+                        <div class="exchange-book dark-cover">
+
+                            <small>PROGRAMMING</small>
+                            <strong>CLEAN<br>CODE</strong>
+
+                        </div>
+
+                        <span class="swap-symbol">⇄</span>
+
+                        <div class="exchange-book cyan-cover">
+
+                            <small>ACADEMIC</small>
+                            <strong>DATA<br>STRUCTURES</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="exchange-info">
+
+                        <div>
+
+                            <span class="status pending">Pending</span>
+
+                            <h3>Clean Code ↔ Data Structures</h3>
+
+                            <p>
+                                Aman has requested an exchange with you.
+                                Review the request and respond.
+                            </p>
+
+                            <p class="meeting-text">
+                                📍 Main Campus
+                            </p>
+
+                        </div>
+
+
+                        <div class="request-actions">
+
+                            <button class="accept-btn">
+                                Accept
+                            </button>
+
+                            <button class="decline-btn">
+                                Decline
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- COMPLETED -->
+
+                <div class="completed-title">
+
+                    <p class="eyebrow">HISTORY</p>
+
+                    <h2>Completed Exchanges</h2>
+
+                </div>
+
+
+                <article class="completed-card">
+
+                    <div class="completed-icon">✓</div>
+
+                    <div>
+
+                        <h3>The Alchemist ↔ Computer Networks</h3>
+
+                        <p>
+                            Successfully exchanged with Priya
+                        </p>
+
+                    </div>
+
+                    <span class="status completed">
+                        Completed
+                    </span>
+
+                </article>
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+
+            <aside class="exchange-sidebar">
+
+
+                <div class="sidebar-card">
+
+                    <h3>How Exchange Works</h3>
+
+
+                    <div class="guide-item">
+
+                        <span>1</span>
+
+                        <div>
+                            <h4>Send Request</h4>
+                            <p>Choose a book and request an exchange.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="guide-item">
+
+                        <span>2</span>
+
+                        <div>
+                            <h4>Get Accepted</h4>
+                            <p>The owner can accept your request.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="guide-item">
+
+                        <span>3</span>
+
+                        <div>
+                            <h4>Meet & Swap</h4>
+                            <p>Decide a place and exchange your books.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <div class="tip-icon">💡</div>
+
+                    <div>
+
+                        <h4>Exchange Tip</h4>
+
+                        <p>
+                            Always check the condition of the book
+                            before completing an exchange.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <a href="browse.html" class="sidebar-browse-btn">
+                    Browse More Books →
+                </a>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        <div>
+            <strong>📚 Book<span>Swap</span></strong>
+            <p>Give every book a new reader.</p>
+        </div>
+
+        <p>© 2026 BookSwap | Student Mini Project</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
