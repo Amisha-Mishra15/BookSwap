@@ -1771,3 +1771,8 @@ h2 span {
         font-size: 30px;
     }
 }
+
+.login-link,
+.signup-link{
+    color: white;
+}

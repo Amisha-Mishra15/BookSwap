@@ -564,5 +564,21 @@ if (loginForm) {
         }
     });
 }
+// Protect pages - login required
+const currentPage = window.location.pathname.split("/").pop();
 
+const protectedPages = [
+    "index.html",
+    "browse.html",
+    "addbook.html",
+    "exchange.html"
+];
+
+if (protectedPages.includes(currentPage)) {
+    const isLoggedIn = localStorage.getItem("bookSwapLoggedIn");
+
+    if (isLoggedIn !== "true") {
+        window.location.href = "login.html";
+    }
+}
 
