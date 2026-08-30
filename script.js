@@ -465,3 +465,104 @@ function updatePendingCount() {
     }
 
 }
+
+
+// ===============================
+// SHOW / HIDE PASSWORD
+// ===============================
+
+function togglePassword(inputId, button) {
+    const passwordInput = document.getElementById(inputId);
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        button.textContent = "Hide";
+    } else {
+        passwordInput.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+
+// ===============================
+// SIGN UP FUNCTION
+// ===============================
+
+const signupForm = document.getElementById("signupForm");
+
+if (signupForm) {
+    signupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        // Check password
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        // Save user temporarily in LocalStorage
+        const user = {
+            name: name,
+            email: email,
+            password: password
+        };
+
+        localStorage.setItem("bookSwapUser", JSON.stringify(user));
+
+        alert("Account created successfully! Please login.");
+
+        // Go to login page
+        window.location.href = "login.html";
+    });
+}
+
+
+// ===============================
+// LOGIN FUNCTION
+// ===============================
+
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        // Get saved user
+        const savedUser = JSON.parse(
+            localStorage.getItem("bookSwapUser")
+        );
+
+        // Check account exists
+        if (!savedUser) {
+            alert("No account found! Please create an account first.");
+            window.location.href = "signup.html";
+            return;
+        }
+
+        // Check login details
+        if (
+            email === savedUser.email &&
+            password === savedUser.password
+        ) {
+            alert("Login successful! Welcome, " + savedUser.name + "!");
+
+            // Save login status
+            localStorage.setItem("bookSwapLoggedIn", "true");
+
+            // Go to home page
+            window.location.href = "index.html";
+        } else {
+            alert("Incorrect email or password!");
+        }
+    });
+}
+
+
